@@ -1,8 +1,5 @@
 export default {
-  fetch() {
-    return new Response(null, {
-      status: 410,
-      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }
-    });
+  async fetch(request, env) {
+    return env.ASSETS.fetch(request);
   }
 };
